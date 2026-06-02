@@ -1,0 +1,8 @@
+Put your Figma exports here with these EXACT names (case-sensitive):
+
+  sc-mark.svg          <- the stacked-cards SC mark (icon only, no wordmark)
+  icon-1024.png        <- 1024x1024 app icon (reuse from SLA-26) -> used as favicon
+  logo-horizontal.svg  <- OPTIONAL full lockup (only if you want the exact graphic)
+
+The site already works without these (shows the CSS version). It upgrades
+automatically the moment these files exist. Delete this .txt once added.

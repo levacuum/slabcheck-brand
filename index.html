@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlabCheck — Brand Guidelines v1.1</title>
+<meta name="description" content="The complete design language for SlabCheck, the Pokémon TCG platform that tells collectors exactly what to do with every card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fredoka+One&family=Fredoka:wght@400;500;600&family=Nunito:wght@700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (locked from brand file) ============ */
+:root{
+  --g0:#FFFBC0; --gold:#FFCB05; --g2:#E6A800; --g3:#B37D00; --g4:#7A5200; --g5:#3D2800;
+  --bg:#080600; --s2:#131006; --s3:#1c1708;
+  --cream:#FFF8E8; --t2:#C8B888; --t3:#7A6A40; --t4:#3D3520;
+  --buy:#00D18C; --sell:#FF4D4D; --invest:#A78BFA; --hold:#FFCB05;
+  --b1:rgba(255,220,100,0.20); --b2:rgba(255,220,100,0.10); --b3:rgba(255,220,100,0.05);
+  --maxw:1320px; --pad:60px; --nav:264px;
+  --disp:'Bebas Neue',sans-serif;            /* cold display */
+  --warm:'Fredoka One','Fredoka',sans-serif;  /* warm/brand/ui */
+  --body:'Nunito',sans-serif;                /* body 700+ */
+  --mono:'DM Mono',monospace;                /* data/labels */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--cream); font-family:var(--body); font-weight:700;
+  -webkit-font-smoothing:antialiased; line-height:1.5; overflow-x:hidden;
+}
+/* warm amber glow + grain atmosphere */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 600px at 78% -5%, rgba(255,203,5,.06), transparent 60%),
+    radial-gradient(700px 500px at 8% 30%, rgba(255,203,5,.04), transparent 55%);
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+
+/* ============ SCROLL PROGRESS (scan line) ============ */
+#scan{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;
+  background:linear-gradient(90deg,transparent,var(--gold));
+  box-shadow:0 0 12px var(--gold),0 0 4px var(--gold);}
+#scan::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* ============ SIDEBAR NAV ============ */
+nav.side{position:fixed;top:0;left:0;width:var(--nav);height:100vh;z-index:60;
+  border-right:1px solid var(--b2);background:rgba(8,6,0,.72);backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;padding:26px 0;}
+.brand-mini{display:flex;align-items:center;gap:10px;padding:0 24px 22px;border-bottom:1px solid var(--b3);margin-bottom:14px}
+.brand-mini .fan{position:relative;width:30px;height:34px;flex:0 0 auto}
+.brand-mini .wm{font-family:var(--warm);font-size:18px;letter-spacing:.2px}
+.brand-mini .wm .c{color:var(--gold)}
+.navlist{overflow-y:auto;flex:1;padding:0 14px;scrollbar-width:thin;scrollbar-color:var(--g4) transparent}
+.navlist::-webkit-scrollbar{width:5px}.navlist::-webkit-scrollbar-thumb{background:var(--g4);border-radius:4px}
+.navlist a{display:flex;gap:11px;align-items:baseline;font-family:var(--mono);font-size:11.5px;
+  color:var(--t3);padding:8.5px 12px;border-radius:8px;transition:.22s cubic-bezier(.16,1,.3,1);position:relative}
+.navlist a .num{color:var(--g4);font-size:10px;min-width:18px;transition:.22s}
+.navlist a:hover{color:var(--t2);background:var(--b3)}
+.navlist a:hover .num{color:var(--g3)}
+.navlist a.active{color:var(--bg);background:var(--gold);font-weight:500}
+.navlist a.active .num{color:rgba(8,6,0,.6)}
+.navlist a.active::before{content:"";position:absolute;left:-14px;top:50%;transform:translateY(-50%);
+  width:3px;height:60%;background:var(--gold);border-radius:3px;box-shadow:0 0 8px var(--gold)}
+.nav-foot{padding:16px 24px 0;border-top:1px solid var(--b3);margin-top:10px;font-family:var(--mono);font-size:9.5px;color:var(--t3);letter-spacing:1px}
+.rm-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:12px;color:var(--t3);font-family:var(--mono);font-size:10px;letter-spacing:.8px;user-select:none}
+.rm-toggle .sw{width:30px;height:16px;border-radius:20px;border:1px solid var(--b1);position:relative;transition:.25s;flex:0 0 auto}
+.rm-toggle .sw::after{content:"";position:absolute;top:1.5px;left:1.5px;width:11px;height:11px;border-radius:50%;background:var(--g3);transition:.25s}
+.rm-toggle.on .sw{background:rgba(255,203,5,.18);border-color:var(--gold)}
+.rm-toggle.on .sw::after{left:15px;background:var(--gold)}
+
+/* mobile nav */
+.menubtn{display:none;position:fixed;top:14px;right:14px;z-index:80;width:46px;height:46px;border-radius:12px;
+  background:rgba(8,6,0,.8);border:1px solid var(--b1);backdrop-filter:blur(8px);cursor:pointer;color:var(--gold);align-items:center;justify-content:center}
+.menubtn svg{width:22px;height:22px}
+
+/* ============ LAYOUT ============ */
+main{margin-left:var(--nav);position:relative;z-index:1}
+section{max-width:var(--maxw);margin:0 auto;padding:96px var(--pad);scroll-margin-top:20px}
+.divider{height:1px;max-width:var(--maxw);margin:0 auto;
+  background:linear-gradient(90deg,transparent,var(--b1) 18%,var(--b1) 82%,transparent)}
+
+/* kicker + headings */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:500;font-size:10px;
+  letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);border:1px solid var(--b1);
+  border-radius:100px;padding:5px 15px 7px}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:.5}50%{opacity:1}}
+h2.disp{font-family:var(--disp);font-size:48px;line-height:.98;letter-spacing:1.44px;color:var(--cream);margin:22px 0 0}
+h2.disp .gold{color:var(--gold)}
+.lede{font-family:var(--body);font-weight:700;font-size:15px;line-height:1.65;color:var(--t2);max-width:600px;margin-top:18px}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
+
+/* generic card */
+.card{background:var(--s2);border:1px solid var(--b2);border-radius:16px;padding:26px;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s}
+.card.lift:hover{transform:translateY(-5px);border-color:var(--b1);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.grid{display:grid;gap:14px;margin-top:34px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+
+/* ============ COVER ============ */
+#cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:60px;padding-bottom:60px}
+.halo{position:absolute;top:42%;right:6%;transform:translateY(-50%);pointer-events:none;z-index:0}
+.halo i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid var(--gold);border-radius:50%;opacity:.05;animation:haloPulse 3s ease-in-out infinite}
+.halo i:nth-child(1){width:360px;height:360px}
+.halo i:nth-child(2){width:600px;height:600px;animation-delay:.4s}
+.halo i:nth-child(3){width:880px;height:880px;animation-delay:.8s}
+.cover-grid{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:center;position:relative;z-index:2}
+.cover-head{font-family:var(--disp);font-size:clamp(72px,11vw,150px);line-height:.86;letter-spacing:2px;color:var(--cream)}
+.cover-head .gold{color:var(--gold)}
+.cover-sub{font-family:var(--body);font-size:17px;color:var(--t2);max-width:520px;margin-top:26px;line-height:1.6}
+.cover-meta{display:flex;gap:46px;flex-wrap:wrap;margin-top:40px}
+.cover-meta .lbl{font-family:var(--mono);font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--t3)}
+.cover-meta .val{font-family:var(--mono);font-size:12px;color:var(--cream);margin-top:5px}
+
+/* hero physical card */
+.herocard-wrap{perspective:1400px;display:flex;justify-content:center}
+.herocard{width:260px;height:362px;border-radius:14px;position:relative;
+  background:linear-gradient(160deg,#171205,#0d0a03);border:1px solid var(--b1);
+  box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,203,5,.06);
+  transform-style:preserve-3d;animation:cardFloat 5s ease-in-out infinite;overflow:hidden}
+.herocard .holo{position:absolute;inset:0;border-radius:14px;mix-blend-mode:screen;opacity:.5;
+  background:conic-gradient(from 0deg,transparent,rgba(0,209,140,.18),rgba(167,139,250,.18),rgba(255,203,5,.22),transparent);
+  animation:holoRot 10s linear infinite}
+.herocard .namebar{position:absolute;top:0;left:0;right:0;padding:11px 13px;border-bottom:1px solid var(--b2);
+  background:linear-gradient(180deg,rgba(255,203,5,.06),transparent)}
+.herocard .nm{font-family:var(--warm);font-size:13px;color:var(--cream)}
+.herocard .st{font-family:var(--mono);font-size:9.5px;color:var(--t3);margin-top:4px;letter-spacing:.4px}
+.herocard .scanl{position:absolute;top:46px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.herocard .art{position:absolute;top:60px;bottom:54px;left:0;right:0;display:flex;align-items:center;justify-content:center}
+.herocard .scfan{transform:scale(1.5)}
+.herocard .botbar{position:absolute;bottom:0;left:0;right:0;height:52px;border-top:1px solid var(--b2);
+  display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:linear-gradient(0deg,rgba(255,203,5,.05),transparent)}
+.herocard .ev{font-family:var(--disp);font-size:23px;color:var(--cream);letter-spacing:.5px}
+.herocard .evl{font-family:var(--mono);font-size:8px;color:var(--t3);letter-spacing:.8px;margin-top:1px}
+.sig{font-family:var(--mono);font-size:11px;color:var(--buy);border:1px solid rgba(0,209,140,.4);
+  background:rgba(0,209,140,.12);border-radius:100px;padding:6px 12px;animation:float 4s ease-in-out infinite}
+
+/* SC card-fan logo (CSS built) */
+.scfan{position:relative;width:46px;height:60px}
+.scfan .cd{position:absolute;width:40px;height:56px;border-radius:6px;border:1px solid rgba(8,6,0,.4)}
+.scfan .b2{background:var(--g3);transform:rotate(-16deg) translate(-7px,2px)}
+.scfan .b1{background:var(--gold);transform:rotate(-8deg) translate(-3px,1px)}
+.scfan .fr{background:linear-gradient(160deg,#171205,#0c0902);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.scfan .fr b{font-family:var(--warm);font-size:21px;line-height:1}
+.scfan .fr .s{color:var(--cream)}.scfan .fr .c{color:var(--gold)}
+
+/* ============ 01 FOUNDATION ============ */
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.mv .card .t{font-family:var(--mono);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+.mv .card p{font-family:var(--body);font-size:16px;color:var(--cream);margin-top:12px;line-height:1.55}
+.princ .card .h{font-family:var(--warm);font-size:20px;color:var(--cream)}
+.princ .card p{font-family:var(--body);font-size:13.5px;color:var(--t2);margin-top:10px;line-height:1.55}
+.princ .icn{width:34px;height:34px;color:var(--gold);margin-bottom:16px}
+
+/* ============ 02 LOGO ============ */
+.logo-stage{display:flex;align-items:center;justify-content:center;gap:22px;padding:64px 30px;
+  background:var(--s2);border:1px solid var(--b2);border-radius:18px;margin-top:34px;position:relative;overflow:hidden}
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup .bigfan{transform:scale(1.7);margin:0 8px}
+.lockup .text{display:flex;flex-direction:column}
+.wordmark{font-family:var(--warm);font-size:42px;line-height:1}
+.wordmark .s{color:var(--cream)}
+.wordmark .c{color:var(--gold);animation:checkGlow 2.5s ease-in-out infinite}
+.scanrow{display:flex;align-items:center;gap:5px;margin-top:9px}
+.scanrow .ln{height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);flex:1}
+.scanrow .node{width:5px;height:5px;border-radius:50%;background:var(--g3)}
+.scanrow .dia{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 0 var(--gold);animation:diamondPulse 2.5s ease-in-out infinite}
+.tag{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:1.6px;color:var(--t3)}
+.swatch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.surf{height:104px;border-radius:12px;border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;position:relative}
+.surf .lab{position:absolute;bottom:8px;left:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.8px;color:var(--t3)}
+.surf .mw{font-family:var(--warm);font-size:18px}.surf .mw .c{color:var(--gold)}
+.s-primary{background:#080600}.s-cold{background:#000}.s-gold{background:var(--gold)}.s-gold .mw{color:#080600}.s-gold .mw .c{color:#1a1500}.s-warm{background:#1C1804}
+.sizes{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:14px}
+.sizes .it{text-align:center}.sizes .it .cap{font-family:var(--mono);font-size:8.5px;color:var(--t3);margin-top:8px;letter-spacing:.6px}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dd{border-radius:12px;padding:16px 18px;font-family:var(--body);font-size:13px;line-height:1.5;border:1px solid;display:flex;gap:11px;align-items:flex-start}
+.dd.do{background:rgba(0,209,140,.06);border-color:rgba(0,209,140,.22);color:#cfeede}
+.dd.no{background:rgba(255,77,77,.05);border-color:rgba(255,77,77,.2);color:#f3d2d2}
+.dd .mk{font-family:var(--mono);font-weight:500;flex:0 0 auto}.dd.do .mk{color:var(--buy)}.dd.no .mk{color:var(--sell)}
+
+/* ============ 03 COLOR ============ */
+.swgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--b2);cursor:pointer;background:var(--s2);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.sw:hover{transform:translateY(-4px);border-color:var(--b1)}
+.sw .chip{height:74px;display:flex;align-items:flex-start;justify-content:flex-end;padding:9px}
+.sw .wcag{font-family:var(--mono);font-size:8.5px;background:rgba(8,6,0,.55);color:#fff;padding:2px 6px;border-radius:6px;letter-spacing:.4px}
+.sw .meta{padding:11px 13px}
+.sw .nm{font-family:var(--warm);font-size:14px;color:var(--cream)}
+.sw .hex{font-family:var(--mono);font-size:10.5px;color:var(--t2);margin-top:3px}
+.sw .use{font-family:var(--body);font-size:10.5px;color:var(--t3);margin-top:7px;line-height:1.4}
+.txtscale{margin-top:14px;display:grid;gap:8px}
+.txtscale .row{display:flex;align-items:center;gap:16px;padding:13px 18px;background:var(--s2);border:1px solid var(--b3);border-radius:10px}
+.txtscale .row .lbl{font-family:var(--mono);font-size:10px;color:var(--t3);margin-left:auto}
+.bordtok{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.bordtok .bt{background:var(--s2);border-radius:10px;padding:18px;font-family:var(--mono);font-size:11px;color:var(--t2)}
+.bordtok .bt .sq{width:100%;height:40px;border-radius:8px;margin-bottom:12px;background:var(--s3)}
+.copytoast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);z-index:200;
+  background:var(--gold);color:var(--bg);font-family:var(--mono);font-size:12px;font-weight:500;padding:10px 18px;border-radius:100px;
+  opacity:0;pointer-events:none;transition:.3s cubic-bezier(.16,1,.3,1);box-shadow:0 8px 30px rgba(255,203,5,.35)}
+.copytoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============ 04 TYPE ============ */
+.specimen{margin-top:14px}
+.spec{background:var(--s2);border:1px solid var(--b2);border-radius:16px;padding:30px;margin-bottom:12px;transition:border-color .3s}
+.spec:hover{border-color:var(--b1)}
+.spec .role{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.spec .role .nm{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--gold)}
+.spec .role .temp{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--t3);text-transform:uppercase}
+.spec .big{margin:18px 0 8px;line-height:.95}
+.spec .desc{font-family:var(--mono);font-size:10px;color:var(--t3);line-height:1.6;letter-spacing:.3px;margin-top:14px;border-top:1px solid var(--b3);padding-top:14px}
+.bebas{font-family:var(--disp)}.fred{font-family:var(--warm)}.nuni{font-family:var(--body)}.dmm{font-family:var(--mono)}
+
+/* ============ 05 ENERGY ============ */
+.energy{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+.etype{background:var(--s2);border:1px solid var(--b2);border-radius:12px;padding:18px 14px;text-align:center;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.etype:hover{transform:translateY(-4px) scale(1.02)}
+.etype .orb{width:38px;height:38px;border-radius:50%;margin:0 auto 12px;position:relative}
+.etype .orb::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 18px currentColor;opacity:.5}
+.etype .nm{font-family:var(--warm);font-size:13px;color:var(--cream)}
+.etype .hx{font-family:var(--mono);font-size:9.5px;color:var(--t3);margin-top:4px}
+
+/* ============ 06 ICONS ============ */
+.steps,.feats{display:grid;gap:12px;margin-top:16px}
+.steps{grid-template-columns:repeat(4,1fr)}.feats{grid-template-columns:repeat(3,1fr)}
+.icbox{background:var(--s2);border:1px solid var(--b2);border-radius:12px;padding:20px;transition:.3s cubic-bezier(.16,1,.3,1)}
+.icbox:hover{transform:translateY(-4px);border-color:var(--b1)}
+.icbox svg{width:26px;height:26px;color:var(--gold);stroke-width:1.5}
+.icbox .n{font-family:var(--mono);font-size:10px;color:var(--g3);margin:14px 0 6px}
+.icbox .t{font-family:var(--warm);font-size:14px;color:var(--cream)}
+.icbox .c{font-family:var(--mono);font-size:9.5px;color:var(--t3);margin-top:5px}
+.strokes{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}
+.strokes .st{flex:1;min-width:130px;background:var(--s2);border:1px solid var(--b2);border-radius:12px;padding:18px;text-align:center}
+.strokes .st .lab{font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:12px}
+.verdicts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding:26px;background:var(--s2);border:1px solid var(--b2);border-radius:16px}
+.chip{font-family:var(--warm);font-size:14px;border-radius:100px;padding:9px 18px;border:1px solid;white-space:nowrap}
+.c-grade{color:var(--buy);background:rgba(0,209,140,.13);border-color:rgba(0,209,140,.4)}
+.c-buy{color:var(--buy);background:rgba(0,209,140,.13);border-color:rgba(0,209,140,.4)}
+.c-hold{color:var(--gold);background:rgba(255,203,5,.13);border-color:rgba(255,203,5,.4)}
+.c-sell{color:var(--sell);background:rgba(255,77,77,.13);border-color:rgba(255,77,77,.4)}
+.c-avoid{color:var(--sell);background:rgba(255,77,77,.13);border-color:rgba(255,77,77,.4)}
+.c-inv{color:var(--invest);background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.42)}
+
+/* ============ 07 COMPONENTS ============ */
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{font-family:var(--warm);font-size:15px;border-radius:100px;padding:14px 30px;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.96)}
+.btn-gold{background:linear-gradient(135deg,var(--g5),var(--g3) 40%,var(--g2) 70%,var(--gold));color:#080600;box-shadow:0 6px 24px rgba(255,203,5,.38)}
+.btn-ghost{background:transparent;border-color:rgba(255,220,100,.38);color:var(--t2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-purple{background:linear-gradient(135deg,#3b0764,#a78bfa);color:#fff;box-shadow:0 6px 24px rgba(109,40,217,.5)}
+.btn .swp{position:absolute;top:0;left:-60%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg)}
+.btn-gold:hover .swp,.btn-purple:hover .swp{animation:sweep 1s linear}
+.compcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.fc{background:var(--s2);border:1px solid var(--b2);border-radius:16px;padding:24px;transition:.3s cubic-bezier(.16,1,.3,1)}
+.fc.hl{background:rgba(255,203,5,.03);border-color:var(--b1)}
+.fc.feat{border-color:rgba(255,203,5,.5);box-shadow:0 0 0 1px rgba(255,203,5,.3),0 14px 50px rgba(255,203,5,.1);position:relative}
+.fc:hover{transform:translateY(-5px)}
+.fc .badge{position:absolute;top:-11px;left:24px;font-family:var(--mono);font-size:9px;letter-spacing:1px;background:var(--gold);color:#080600;padding:4px 12px;border-radius:100px;font-weight:500}
+.fc .ttl{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--t3)}
+.fc .h{font-family:var(--warm);font-size:18px;color:var(--cream);margin:8px 0 12px}
+.fc .sp{font-family:var(--mono);font-size:10px;color:var(--t2);line-height:1.7}
+.certwrap{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.cert{border:1px solid var(--b1);border-radius:8px;background:linear-gradient(180deg,rgba(255,203,5,.08),rgba(255,203,5,.02));
+  padding:11px 20px;display:flex;flex-direction:column;align-items:center;position:relative}
+.cert::before,.cert::after{content:"";position:absolute;top:8px;bottom:8px;width:1px;background:var(--b1)}
+.cert::before{left:7px}.cert::after{right:7px}
+.cert .lab{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--gold)}
+.cert .sub{font-family:var(--mono);font-size:7.5px;letter-spacing:1.5px;color:var(--t3);margin-top:3px}
+
+/* ============ 08 SPACING ============ */
+.scalebars{display:flex;align-items:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.scalebars .b{background:linear-gradient(180deg,var(--gold),var(--g3));border-radius:4px 4px 0 0;width:30px;position:relative;transition:.25s}
+.scalebars .b:hover{filter:brightness(1.15)}
+.scalebars .b span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;color:var(--t3)}
+.spectable{width:100%;border-collapse:collapse;margin-top:38px;background:var(--s2);border-radius:14px;overflow:hidden;border:1px solid var(--b2)}
+.spectable td{padding:13px 20px;font-family:var(--mono);font-size:12px;border-bottom:1px solid var(--b3)}
+.spectable tr td:first-child{color:var(--t2)}.spectable tr td:last-child{color:var(--gold);text-align:right}
+.spectable tr:last-child td{border-bottom:none}
+.radii{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.radii .r{background:var(--s2);border:1px solid var(--b2);padding:16px;text-align:center}
+.radii .r .box{height:42px;background:rgba(255,203,5,.1);border:1px solid var(--b1);margin-bottom:12px}
+.radii .r .lab{font-family:var(--mono);font-size:9.5px;color:var(--t3);line-height:1.5}
+
+/* ============ 09 MOTION ============ */
+.motion-sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.motable{margin-top:30px;background:var(--s2);border:1px solid var(--b2);border-radius:16px;overflow:hidden}
+.motable .hd,.motable .rw{display:grid;grid-template-columns:150px 1fr 130px;gap:24px;padding:16px 28px;align-items:center}
+.motable .hd{border-bottom:1px solid var(--b1)}
+.motable .hd span{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3)}
+.motable .rw{border-bottom:1px solid var(--b3)}
+.motable .rw:last-child{border-bottom:none}
+.motable .rw:hover{background:rgba(255,203,5,.02)}
+.motable .nm{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.motable .ds{font-family:var(--body);font-size:13px;color:var(--t2);line-height:1.5}
+.motable .tm{font-family:var(--mono);font-size:11px;color:var(--t3);text-align:right}
+.motable .hd span:last-child,.motable .tm{text-align:right}
+
+.demos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.demo{background:var(--s2);border:1px solid var(--b2);border-radius:16px;padding:24px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;overflow:hidden}
+.demo .cap{font-family:var(--mono);font-size:10px;color:var(--t3);position:absolute;bottom:14px;left:0;right:0;text-align:center}
+.demo .replay{position:absolute;top:11px;right:11px;width:24px;height:24px;border-radius:7px;border:1px solid var(--b2);background:rgba(8,6,0,.4);color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.demo .replay:hover{color:var(--gold);border-color:var(--b1)}
+.demo .replay svg{width:13px;height:13px}
+/* demo specifics */
+.d-gold .chip{animation:goldPulse 2.8s ease-in-out infinite}
+.d-halo{position:relative}
+.d-halo i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid var(--gold);border-radius:50%;opacity:.06;animation:haloPulse 3s ease-in-out infinite}
+.d-halo i:nth-child(1){width:40px;height:40px}.d-halo i:nth-child(2){width:74px;height:74px;animation-delay:.4s}.d-halo i:nth-child(3){width:108px;height:108px;animation-delay:.8s}
+.d-halo .mk{position:relative;z-index:2;font-family:var(--warm);font-size:24px}.d-halo .mk .c{color:var(--gold)}
+.d-check{font-family:var(--warm);font-size:30px}.d-check .c{color:var(--gold);animation:checkGlow 2.5s ease-in-out infinite}
+.d-dia .dia{width:16px;height:16px;background:var(--gold);transform:rotate(45deg);animation:diamondPulse 2.5s ease-in-out infinite}
+.d-card{perspective:700px}
+.d-card .mini{width:74px;height:104px;border-radius:8px;background:linear-gradient(160deg,#171205,#0c0902);border:1px solid var(--b1);transform-style:preserve-3d;animation:cardFloat 5s ease-in-out infinite;position:relative;overflow:hidden}
+.d-card .mini i{position:absolute;inset:0;background:conic-gradient(from 0deg,transparent,rgba(0,209,140,.2),rgba(167,139,250,.2),rgba(255,203,5,.25),transparent);animation:holoRot 10s linear infinite;mix-blend-mode:screen;opacity:.6}
+.d-holo .swatch{width:74px;height:104px;border-radius:8px;border:1px solid var(--b1);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#3D2800,#7A5200 33%,var(--gold) 66%,#3D2800)}
+.d-holo .swatch i{position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.3),transparent,rgba(0,209,140,.3),transparent);animation:holoRot 10s linear infinite}
+.d-sweep .btn{pointer-events:none}.d-sweep .btn .swp{animation:sweep 3s linear infinite}
+.d-ticker{width:100%;overflow:hidden}
+.d-ticker .track{display:flex;gap:24px;width:max-content;animation:tickerSlide 32s linear infinite;font-family:var(--mono);font-size:11px}
+.d-ticker .track .pi{color:var(--t2)}.d-ticker .track .up{color:var(--buy)}.d-ticker .track .dn{color:var(--sell)}
+.d-float .chip{animation:float 4s ease-in-out infinite}
+.d-floatb .chip{animation:floatB 5s ease-in-out infinite}
+.d-slide{cursor:pointer}
+.d-slide .stk{display:flex;flex-direction:column;gap:7px;align-items:center}
+.d-slide .stk>*{opacity:0}
+.d-slide.run .stk>*{animation:slideUp .5s ease forwards}
+.d-slide.run .stk>*:nth-child(1){animation-delay:0s}
+.d-slide.run .stk>*:nth-child(2){animation-delay:.08s}
+.d-slide.run .stk>*:nth-child(3){animation-delay:.16s}
+.d-slide.run .stk>*:nth-child(4){animation-delay:.24s}
+.d-slide .ln{height:7px;border-radius:4px;background:var(--g4)}
+.d-slide .ln:nth-child(1){width:70px}.d-slide .ln:nth-child(2){width:48px}.d-slide .ln:nth-child(3){width:60px}
+.d-slide .gchip{font-family:var(--warm);font-size:11px;color:var(--buy);background:rgba(0,209,140,.13);border:1px solid rgba(0,209,140,.4);border-radius:100px;padding:5px 13px}
+
+/* ============ 10 DECORATION ============ */
+.decogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.deco{background:var(--s2);border:1px solid var(--b2);border-radius:14px;padding:22px;text-align:center;min-height:200px;display:flex;flex-direction:column}
+.deco .vis{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:90px}
+.deco .h{font-family:var(--warm);font-size:15px;color:var(--cream);margin-top:8px}
+.deco .d{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:6px;line-height:1.5;letter-spacing:.3px}
+.sunburst{position:relative;width:70px;height:70px}
+.sunburst i{position:absolute;top:50%;left:50%;width:3px;height:32px;background:linear-gradient(var(--gold),transparent);transform-origin:bottom center;opacity:.5;border-radius:2px}
+.sunburst .core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:linear-gradient(160deg,#171205,#0c0902);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--warm);font-size:12px;color:var(--gold);z-index:2}
+.sparkle{position:absolute;animation:float 4s ease-in-out infinite}
+.sparkle svg{fill:var(--gold)}
+.halo-vis{position:relative;width:90px;height:90px}
+.halo-vis i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid var(--gold);border-radius:50%;opacity:.4}
+.halo-vis i:nth-child(1){width:30px;height:30px}.halo-vis i:nth-child(2){width:58px;height:58px;opacity:.25}.halo-vis i:nth-child(3){width:86px;height:86px;opacity:.12}
+.holoshine{width:70px;height:96px;border-radius:8px;position:relative;overflow:hidden;background:var(--s3);border:1px solid var(--b1)}
+.holoshine::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,203,5,.35) 50%,transparent 70%)}
+.densitytable{width:100%;border-collapse:collapse;margin-top:30px;background:var(--s2);border-radius:14px;overflow:hidden;border:1px solid var(--b2);display:block;overflow-x:auto}
+.densitytable th,.densitytable td{padding:11px 14px;font-family:var(--mono);font-size:11px;text-align:center;border-bottom:1px solid var(--b3);white-space:nowrap}
+.densitytable th{color:var(--t3);font-weight:500;letter-spacing:.8px;text-transform:uppercase;font-size:9.5px}
+.densitytable td:first-child,.densitytable th:first-child{text-align:left;color:var(--t2)}
+.densitytable .on{color:var(--gold)}.densitytable .off{color:var(--t4)}
+.densitytable .cold{color:var(--invest)}.densitytable .warm{color:var(--gold)}
+
+/* ============ 11 VOICE ============ */
+.voicetable{width:100%;border-collapse:collapse;margin-top:30px;background:var(--s2);border-radius:14px;overflow:hidden;border:1px solid var(--b2)}
+.voicetable th,.voicetable td{padding:13px 18px;font-family:var(--body);font-size:13px;text-align:left;border-bottom:1px solid var(--b3);vertical-align:top}
+.voicetable th{font-family:var(--mono);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--t3)}
+.voicetable td:first-child{font-family:var(--mono);font-size:11px;color:var(--gold)}
+.voicetable .cold{color:var(--t2)}.voicetable .warm{color:var(--cream)}
+.canon{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.canon .c{background:var(--s2);border:1px solid var(--b2);border-radius:14px;padding:22px;transition:.3s cubic-bezier(.16,1,.3,1)}
+.canon .c:hover{transform:translateY(-4px);border-color:var(--b1)}
+.canon .c .tag{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:var(--t3);position:static;text-align:left}
+.canon .c .line{font-family:var(--warm);font-size:17px;color:var(--cream);margin:10px 0 8px;line-height:1.3}
+.canon .c .line .g{color:var(--gold)}
+.canon .c .note{font-family:var(--body);font-size:12px;color:var(--t2);line-height:1.5}
+.saypairs{display:grid;gap:10px;margin-top:30px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp .say,.sp .not{border-radius:10px;padding:14px 18px;font-family:var(--body);font-size:13.5px;line-height:1.5;border:1px solid}
+.sp .say{background:rgba(0,209,140,.05);border-color:rgba(0,209,140,.2);color:#d7eee2}
+.sp .not{background:rgba(255,77,77,.04);border-color:rgba(255,77,77,.16);color:#e7c9c9}
+.sp .mk{font-family:var(--mono);font-size:10px;font-weight:500;display:block;margin-bottom:6px}
+.sp .say .mk{color:var(--buy)}.sp .not .mk{color:var(--sell)}
+.banwords{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.banwords span{font-family:var(--mono);font-size:12px;color:var(--t3);border:1px dashed rgba(255,77,77,.3);border-radius:8px;padding:7px 13px;text-decoration:line-through;text-decoration-color:rgba(255,77,77,.5)}
+
+/* ============ 12 ACCESS ============ */
+.acctable{width:100%;border-collapse:collapse;margin-top:18px;background:var(--s2);border-radius:14px;overflow:hidden;border:1px solid var(--b2)}
+.acctable th,.acctable td{padding:13px 18px;font-family:var(--mono);font-size:12px;text-align:left;border-bottom:1px solid var(--b3)}
+.acctable th{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--t3)}
+.acctable .pair{display:inline-flex;align-items:center;gap:8px}
+.acctable .pair .pv{width:18px;height:18px;border-radius:4px;border:1px solid var(--b2)}
+.acctable .ratio{color:var(--cream)}
+.acctable .aaa{color:var(--buy)}.acctable .aa{color:var(--gold)}
+
+/* ============ FOOT ============ */
+footer{max-width:var(--maxw);margin:0 auto;padding:80px var(--pad) 120px;text-align:center;position:relative;overflow:hidden}
+footer .bigfan{transform:scale(1.6);margin:0 auto 28px;display:inline-block}
+footer .wm{font-family:var(--warm);font-size:30px}footer .wm .c{color:var(--gold);animation:checkGlow 2.5s ease-in-out infinite}
+footer .ver{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--t3);margin-top:16px}
+footer .ct{font-family:var(--mono);font-size:11px;color:var(--gold);margin-top:8px}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{animation:slideUp .6s cubic-bezier(.16,1,.3,1) forwards}
+
+/* ============ KEYFRAMES (exact section 9 spec) ============ */
+@keyframes goldPulse{0%,100%{filter:drop-shadow(0 0 2px rgba(0,209,140,.2))}50%{filter:drop-shadow(0 0 16px rgba(0,209,140,.75))}}
+@keyframes haloPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.05}50%{transform:translate(-50%,-50%) scale(1.08);opacity:.12}}
+@keyframes checkGlow{0%,100%{text-shadow:0 0 4px rgba(255,203,5,.2)}50%{text-shadow:0 0 18px rgba(255,203,5,.8)}}
+@keyframes diamondPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,203,5,.4);transform:rotate(45deg) scale(1)}50%{box-shadow:0 0 14px 2px rgba(255,203,5,.7);transform:rotate(45deg) scale(1.12)}}
+@keyframes cardFloat{0%,100%{transform:rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(14deg) rotateX(-4deg) translateY(-10px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes sweep{0%{left:-60%}100%{left:130%}}
+@keyframes tickerSlide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes holoRot{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ REDUCE MOTION ============ */
+body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!important;transition:none!important}
+body.reduce .reveal{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  :root{--pad:38px}
+  nav.side{transform:translateX(-100%);transition:transform .35s cubic-bezier(.16,1,.3,1);width:280px}
+  nav.side.open{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.6)}
+  main{margin-left:0}
+  .menubtn{display:flex}
+  .cover-grid{grid-template-columns:1fr}.herocard-wrap{margin-top:40px}
+  .g4,.swgrid,.energy,.steps,.demos,.decogrid,.g6,.compcards,.canon{grid-template-columns:repeat(2,1fr)}
+  .feats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  :root{--pad:22px}
+  h2.disp{font-size:38px}
+  .g3,.g2,.mv,.princ.g3,.swgrid,.energy,.steps,.feats,.demos,.decogrid,.dodont,.compcards,.canon,.radii{grid-template-columns:1fr}
+  .sp{grid-template-columns:1fr}
+  .motable .hd,.motable .rw{grid-template-columns:1fr;gap:5px}
+  .motable .tm{text-align:left}
+  .cover-meta{gap:26px}
+  .lockup{flex-direction:column;text-align:center}
+}
+/* ---- pixel-perfect asset swap (auto-wired) ---- */
+.scfan img{width:100%;height:100%;object-fit:contain;display:block}
+.scfan.img-swapped .cd{display:none}
+.etype .orb img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+</head>
+<body>
+
+<div id="scan"></div>
+
+<button class="menubtn" id="menubtn" aria-label="Menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+</button>
+
+<!-- =============== SIDEBAR =============== -->
+<nav class="side" id="side">
+  <div class="brand-mini">
+    <span class="scfan fan" style="transform:scale(.55);margin:-8px -6px"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span>
+    <span class="wm">Slab<span class="c">Check</span></span>
+  </div>
+  <div class="navlist" id="navlist">
+    <a href="#cover"><span class="num">00</span>Cover</a>
+    <a href="#s01"><span class="num">01</span>Brand Foundation</a>
+    <a href="#s02"><span class="num">02</span>Logo System</a>
+    <a href="#s03"><span class="num">03</span>Color System</a>
+    <a href="#s04"><span class="num">04</span>Typography</a>
+    <a href="#s05"><span class="num">05</span>Energy Icons</a>
+    <a href="#s06"><span class="num">06</span>Iconography</a>
+    <a href="#s07"><span class="num">07</span>Components</a>
+    <a href="#s08"><span class="num">08</span>Spacing &amp; Grid</a>
+    <a href="#s09"><span class="num">09</span>Motion System</a>
+    <a href="#s10"><span class="num">10</span>Launch Decoration</a>
+    <a href="#s11"><span class="num">11</span>Voice &amp; Tone</a>
+    <a href="#s12"><span class="num">12</span>Accessibility</a>
+  </div>
+  <div class="nav-foot">
+    BRAND GUIDELINES v1.1 · 2026
+    <div class="rm-toggle" id="rmToggle"><span class="sw"></span><span>Reduce motion</span></div>
+  </div>
+</nav>
+
+<main>
+
+<!-- =============== COVER =============== -->
+<section id="cover">
+  <div class="halo"><i></i><i></i><i></i></div>
+  <div class="cover-grid">
+    <div>
+      <span class="kicker reveal"><span class="dot"></span>Official Brand System</span>
+      <h1 class="cover-head reveal" style="margin-top:24px">BRAND<br>GUIDE<span class="gold">LINES.</span></h1>
+      <p class="cover-sub reveal">The complete design language for SlabCheck, the Pokémon TCG platform that tells collectors exactly what to do with every card. Gold, sharp, and built for graders and investors.</p>
+      <div class="cover-meta reveal">
+        <div><div class="lbl">Product</div><div class="val">SlabCheck</div></div>
+        <div><div class="lbl">Category</div><div class="val">Pokémon TCG Intelligence</div></div>
+        <div><div class="lbl">Version</div><div class="val">v1.1, 2026</div></div>
+        <div><div class="lbl">Contact</div><div class="val">hello@slabcheck.app</div></div>
+      </div>
+    </div>
+    <div class="herocard-wrap reveal">
+      <div class="herocard">
+        <div class="holo"></div>
+        <div class="namebar"><div class="nm">Charizard ex</div><div class="st">Pokémon 151 · #006 · Near Mint</div></div>
+        <div class="scanl"></div>
+        <div class="art"><span class="scfan"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span></div>
+        <div class="botbar">
+          <div><div class="ev">$48.50</div><div class="evl">NET EV · GRADE IT</div></div>
+          <div class="sig">↑ GRADE IT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 01 FOUNDATION =============== -->
+<section id="s01">
+  <span class="kicker reveal"><span class="dot"></span>01 · Brand Foundation</span>
+  <h2 class="disp reveal">WHO WE <span class="gold">ARE</span></h2>
+  <div class="mv">
+    <div class="card lift reveal"><div class="t">Mission</div><p>Give every Pokémon TCG collector and investor the exact decision tools pros use: instantly, transparently, on any card.</p></div>
+    <div class="card lift reveal"><div class="t">Vision</div><p>A world where no one overpays, grades a negative-EV card, or gets scammed, because the math is always visible and always honest.</p></div>
+  </div>
+  <div class="grid g3 princ">
+    <div class="card lift reveal">
+      <svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <div class="h">Transparent</div><p>Every formula, every probability, every price is shown in full. No black boxes. No "just trust us."</p>
+    </div>
+    <div class="card lift reveal">
+      <svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <div class="h">Instant</div><p>One scan. One second. One answer. We respect your time at the card shop, the show, and the desk.</p>
+    </div>
+    <div class="card lift reveal">
+      <svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <div class="h">Decisive</div><p>We don't hedge. Grade It, Sell Raw, or Hold. Clear verdict, backed with real math every time.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 02 LOGO =============== -->
+<section id="s02">
+  <span class="kicker reveal"><span class="dot"></span>02 · Logo System</span>
+  <h2 class="disp reveal">THE MARK &amp; <span class="gold">WORDMARK</span></h2>
+  <p class="lede reveal">Three locked elements: the stacked-cards mark (three cards fanned with an SC monogram on the front), the SlabCheck wordmark (Fredoka One, "Slab" cream + "Check" gold), and the scan underline with its centre diamond. Lock as a unit — never rebuild from parts.</p>
+
+  <div class="logo-stage reveal">
+    <div class="lockup">
+      <span class="scfan bigfan"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span>
+      <div class="text">
+        <div class="wordmark">Slab<span class="c">Check</span></div>
+        <div class="scanrow"><span class="node"></span><span class="ln"></span><span class="dia"></span><span class="ln"></span><span class="node"></span></div>
+      </div>
+    </div>
+    <div class="tag">PRIMARY HORIZONTAL LOCKUP · DARK SURFACE · LOCK AS A UNIT · DO NOT REBUILD</div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:40px">Surface variants</h3>
+  <div class="swatch-row reveal">
+    <div class="surf s-primary"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">PRIMARY · BG #080600</span></div>
+    <div class="surf s-cold"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">COLD · PURE BLACK</span></div>
+    <div class="surf s-gold"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">✓ ON GOLD SURFACE</span></div>
+    <div class="surf s-warm"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">DEEP WARM · #1C1804</span></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:40px">Icon-only mark — works from 16px up</h3>
+  <div class="sizes reveal">
+    <div class="it"><span class="scfan" style="transform:scale(.45)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">16PX · favicon</div></div>
+    <div class="it"><span class="scfan" style="transform:scale(.62)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">28PX · standard</div></div>
+    <div class="it"><span class="scfan" style="transform:scale(.85)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">40PX · icon</div></div>
+    <div class="it"><span class="scfan" style="transform:scale(1.1)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">56PX · icon</div></div>
+    <div class="it"><span class="scfan" style="transform:scale(1.5)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">80PX · app icon</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:44px">Rules</h3>
+  <div class="dodont reveal">
+    <div class="dd do"><span class="mk">DO</span>Always use the locked horizontal lockup on launch surfaces — don't rebuild from parts.</div>
+    <div class="dd no"><span class="mk">DON'T</span>Never use the old lightning-bolt + energy circle logo. That brand is retired.</div>
+    <div class="dd do"><span class="mk">DO</span>Use the SC monogram mark alone where the wordmark would be illegible (below ~100px wide).</div>
+    <div class="dd no"><span class="mk">DON'T</span>Never recolor the wordmark. "Slab" stays cream, "Check" stays gold. No swaps.</div>
+    <div class="dd do"><span class="mk">DO</span>Maintain the cream + gold split on every state statement that uses it.</div>
+    <div class="dd no"><span class="mk">DON'T</span>Never duplicate the scan underline on the same surface. One signature per moment.</div>
+    <div class="dd do"><span class="mk">DO</span>Export production files from the SlabCheck library. Never trace, redraw, or AI-regenerate.</div>
+    <div class="dd no"><span class="mk">DON'T</span>Never stretch, skew, rotate, or apply external drop shadows to the lockup.</div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 03 COLOR =============== -->
+<section id="s03">
+  <span class="kicker reveal"><span class="dot"></span>03 · Color System</span>
+  <h2 class="disp reveal">COLOR <span class="gold">PALETTE</span></h2>
+  <p class="lede reveal">Built on warm amber-black, not cold blue-black. Every background has a subtle gold warmth. Primary brand color is #FFCB05. All text values are WCAG AA or AAA on dark backgrounds. <em style="color:var(--t3);font-style:normal;font-family:var(--mono);font-size:11px">— tap any swatch to copy the hex.</em></p>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Primary · Gold Scale</h3>
+  <div class="swgrid reveal" id="goldScale"></div>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Signal Colors</h3>
+  <div class="swgrid reveal" id="signalScale"></div>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Text Scale</h3>
+  <div class="txtscale reveal">
+    <div class="row" data-hex="#FFF8E8"><span style="font-family:var(--body);font-size:17px;color:#FFF8E8">Primary text — the math is the product.</span><span class="lbl">#FFF8E8 · T1 · 17.2:1 AAA</span></div>
+    <div class="row" data-hex="#C8B888"><span style="font-family:var(--body);font-size:15px;color:#C8B888">Body / captions — every formula shown in full.</span><span class="lbl">#C8B888 · T2 · 7.4:1 AAA</span></div>
+    <div class="row" data-hex="#7A6A40"><span style="font-family:var(--mono);font-size:12px;color:#7A6A40">MUTED / LABELS · DM MONO</span><span class="lbl">#7A6A40 · T3 · 3.8:1 AA</span></div>
+    <div class="row" data-hex="#3D3520"><span style="font-family:var(--body);font-size:14px;color:#3D3520">Disabled / placeholders</span><span class="lbl">#3D3520 · T4</span></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Border Tokens</h3>
+  <div class="bordtok reveal">
+    <div class="bt"><div class="sq" style="border:1px solid rgba(255,220,100,0.20)"></div>B1 · rgba(255,220,100,0.20)<br><span style="color:var(--t3)">Active cards</span></div>
+    <div class="bt"><div class="sq" style="border:1px solid rgba(255,220,100,0.10)"></div>B2 · rgba(255,220,100,0.10)<br><span style="color:var(--t3)">Default cards</span></div>
+    <div class="bt"><div class="sq" style="border:1px solid rgba(255,220,100,0.05)"></div>B3 · rgba(255,220,100,0.05)<br><span style="color:var(--t3)">Dividers / rows</span></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 04 TYPOGRAPHY =============== -->
+<section id="s04">
+  <span class="kicker reveal"><span class="dot"></span>04 · Typography</span>
+  <h2 class="disp reveal">TYPE <span class="gold">SYSTEM</span></h2>
+  <p class="lede reveal">Four typefaces, each with a specific job. Display font matches the temperature: Bebas Neue on cold acquisition surfaces, Fredoka One on warm in-product surfaces.</p>
+  <div class="specimen">
+    <div class="spec reveal">
+      <div class="role"><span class="nm">BEBAS NEUE · Display / Heading</span><span class="temp">COLD · acquisition</span></div>
+      <div class="big bebas" style="font-size:64px;letter-spacing:1.5px;color:var(--cream)">SCAN ANY <span style="color:var(--gold)">POKÉMON CARD.</span></div>
+      <div class="desc">Regular 400 · Headings · Section titles · Stats · Display text · All-caps labels · Prices · EV values · Step numbers — 72 / 48 / 28 / 18px</div>
+    </div>
+    <div class="spec reveal">
+      <div class="role"><span class="nm">FREDOKA ONE · Brand / UI</span><span class="temp">WARM · in-product</span></div>
+      <div class="big fred" style="font-size:46px;color:var(--cream)">Scan any <span style="color:var(--gold)">Pokémon card.</span></div>
+      <div class="desc">Regular 400 · Logo wordmark · Buttons · CTAs · Navigation links · Brand-forward UI text</div>
+    </div>
+    <div class="spec reveal">
+      <div class="role"><span class="nm">NUNITO · Body / Copy</span><span class="temp">700–900 weight</span></div>
+      <div class="big nuni" style="font-size:21px;font-weight:800;color:var(--t2);line-height:1.5">Know exactly whether to grade or sell raw. Real-time prices. Grade probability. Expected value math. One scan. One answer. SlabCheck tells you what to do, not just what it's worth.</div>
+      <div class="desc">700 / 800 / 900 · Body copy · Feature descriptions · Testimonials · Subtitles · Prose. Always 700 minimum, never lighter.</div>
+    </div>
+    <div class="spec reveal">
+      <div class="role"><span class="nm">DM MONO · Data / Technical</span><span class="temp">400 / 500</span></div>
+      <div class="big dmm" style="font-size:22px;color:var(--gold)">EV = Σ( P(grade) × price ) − cost</div>
+      <div class="desc">Section kickers · Nav links · Formulas · Code · Hex values · Data labels · Chip text · All-caps utility text</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 05 ENERGY =============== -->
+<section id="s05">
+  <span class="kicker reveal"><span class="dot"></span>05 · Pokémon Type Energy Icons</span>
+  <h2 class="disp reveal">TYPE <span class="gold">ENERGY</span></h2>
+  <p class="lede reveal">SlabCheck uses the official 12 Pokémon TCG energy types as a visual language layer — for card-type badges, search filters, collection labels, and UI accents. Each type has a fixed color.</p>
+  <div class="energy reveal" id="energyGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 06 ICONOGRAPHY =============== -->
+<section id="s06">
+  <span class="kicker reveal"><span class="dot"></span>06 · Feature Iconography</span>
+  <h2 class="disp reveal">ICON <span class="gold">LANGUAGE</span></h2>
+  <p class="lede reveal">SlabCheck uses Lucide Icons — MIT-licensed, open-source, stroke-based SVGs. 1.5px stroke weight, rounded caps, rendered in brand gold on dark surfaces.</p>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Step icons — How It Works</h3>
+  <div class="steps reveal">
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><div class="n">01</div><div class="t">Scan the card</div><div class="c">scan-line</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><div class="n">02</div><div class="t">Get the price</div><div class="c">trending-up</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><div class="n">03</div><div class="t">Analyze EV</div><div class="c">bar-chart-2</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div class="n">04</div><div class="t">Decide</div><div class="c">check-circle</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Feature icons — Everything You Need</h3>
+  <div class="feats reveal">
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14M7.76 16.24a6 6 0 0 1 0-8.48M16.24 7.76a6 6 0 0 1 0 8.48M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><div class="t" style="margin-top:14px">Real-Time Prices</div><div class="c">radio</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><div class="t" style="margin-top:14px">Grade Probability</div><div class="c">percent</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="18"/></svg><div class="t" style="margin-top:14px">EV Calculator</div><div class="c">calculator</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><div class="t" style="margin-top:14px">PSA / BGS / CGC</div><div class="c">award</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><div class="t" style="margin-top:14px">Collection Tracking</div><div class="c">layout-grid</div></div>
+    <div class="icbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" y1="7" x2="7" y2="7"/></svg><div class="t" style="margin-top:14px">One-Tap eBay Listing</div><div class="c">tag</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Stroke weight &amp; color</h3>
+  <div class="strokes reveal">
+    <div class="st"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1" style="width:30px;height:30px"><circle cx="12" cy="12" r="9"/></svg><div class="lab">1px · too thin</div></div>
+    <div class="st" style="border-color:var(--b1)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" style="width:30px;height:30px"><circle cx="12" cy="12" r="9"/></svg><div class="lab" style="color:var(--buy)">1.5px · ✓ canonical</div></div>
+    <div class="st"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" style="width:30px;height:30px"><circle cx="12" cy="12" r="9"/></svg><div class="lab">2px+ · too heavy</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:34px">Verdict chips — in context</h3>
+  <div class="verdicts reveal">
+    <span class="chip c-grade">↑ GRADE IT</span>
+    <span class="chip c-buy">↑ BUY</span>
+    <span class="chip c-hold">◇ HOLD</span>
+    <span class="chip c-sell">↓ SELL RAW</span>
+    <span class="chip c-avoid">↓ AVOID</span>
+    <span class="chip c-inv">A INVESTMENT GRADE · PSA 10</span>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 07 COMPONENTS =============== -->
+<section id="s07">
+  <span class="kicker reveal"><span class="dot"></span>07 · UI Components</span>
+  <h2 class="disp reveal">COMPONENT <span class="gold">SYSTEM</span></h2>
+
+  <h3 class="eyebrow reveal" style="margin-top:30px">Buttons — Fredoka One · 100px radius · hover for the sweep</h3>
+  <div class="btnrow reveal">
+    <button class="btn btn-gold">Get Early Access →<span class="swp"></span></button>
+    <button class="btn btn-ghost">View the Math</button>
+    <button class="btn btn-purple">Investor Tier<span class="swp"></span></button>
+  </div>
+
+  <div class="compcards reveal">
+    <div class="fc"><div class="ttl">Default · Feature Card</div><div class="h">Real-Time Prices</div><div class="sp">bg: S2 · border: B2 · radius: 16px</div></div>
+    <div class="fc hl"><div class="ttl">Highlighted · Feature Card</div><div class="h">Grade Probability</div><div class="sp">bg: rgba(255,203,5,0.03) · border: B1</div></div>
+    <div class="fc feat"><div class="badge">★ Most Popular</div><div class="ttl">Featured · Pricing Card</div><div class="h">Collector</div><div class="sp">Thicker border + gold glow + badge</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:38px">Slab cert badge — launch &amp; lifecycle surfaces only</h3>
+  <div class="certwrap reveal">
+    <div class="cert"><div class="lab">EARLY ACCESS</div><div class="sub">UNLOCKED</div></div>
+    <div class="cert"><div class="lab">VAULT VERIFIED</div><div class="sub">SLABCHECK</div></div>
+    <div class="cert"><div class="lab">LAUNCH EDITION</div><div class="sub">2026</div></div>
+    <div class="cert"><div class="lab">RARE PULL</div><div class="sub">FIRST PRINT</div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 08 SPACING =============== -->
+<section id="s08">
+  <span class="kicker reveal"><span class="dot"></span>08 · Spacing &amp; Grid</span>
+  <h2 class="disp reveal">SPACING <span class="gold">SYSTEM</span></h2>
+  <h3 class="eyebrow reveal" style="margin-top:30px">Base-4 scale</h3>
+  <div class="scalebars reveal" id="scaleBars" style="margin-bottom:34px"></div>
+
+  <table class="spectable reveal">
+    <tr><td>Max width</td><td>1320px</td></tr>
+    <tr><td>Side padding</td><td>60px</td></tr>
+    <tr><td>Section spacing</td><td>92–96px top / bottom</td></tr>
+    <tr><td>Card gap</td><td>12–16px</td></tr>
+    <tr><td>Column gap</td><td>48–64px</td></tr>
+    <tr><td>Nav height</td><td>66px</td></tr>
+  </table>
+
+  <h3 class="eyebrow reveal" style="margin-top:38px">Border radius scale</h3>
+  <div class="radii reveal">
+    <div class="r"><div class="box" style="border-radius:4px"></div><div class="lab">4px<br>Chips, rows, formulas</div></div>
+    <div class="r"><div class="box" style="border-radius:9px"></div><div class="lab">8–10px<br>Formula / code blocks</div></div>
+    <div class="r"><div class="box" style="border-radius:13px"></div><div class="lab">12–14px<br>Feature cards, modals</div></div>
+    <div class="r"><div class="box" style="border-radius:17px"></div><div class="lab">16–18px<br>Primary cards</div></div>
+    <div class="r"><div class="box" style="border-radius:100px"></div><div class="lab">100px<br>Buttons, pills, kickers</div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 09 MOTION =============== -->
+<section id="s09">
+  <span class="kicker reveal"><span class="dot"></span>09 · Motion System</span>
+  <h2 class="disp reveal">MOTION &amp; <span class="gold">ANIMATION</span></h2>
+  <p class="lede reveal">All animations are CSS-only, hardware-accelerated, and looping. They make the product feel alive — never distracting, always purposeful.</p>
+
+  <div class="motable reveal">
+    <div class="hd"><span>Animation</span><span>Description</span><span>Timing</span></div>
+    <div class="rw"><span class="nm">goldPulse</span><span class="ds">A fresh verdict chip glows, drop-shadow pulses dim to full to draw the eye to the answer</span><span class="tm">2.8s · ease-in-out</span></div>
+    <div class="rw"><span class="nm">haloPulse</span><span class="ds">The launch halo behind the mark breathes — gentle scale + opacity for ambient depth</span><span class="tm">3s · ease-in-out</span></div>
+    <div class="rw"><span class="nm">checkGlow</span><span class="ds">"Check" wordmark text-shadow pulses gold, reinforces brand color on the mark</span><span class="tm">2.5s · ease-in-out</span></div>
+    <div class="rw"><span class="nm">diamondPulse</span><span class="ds">Centre diamond on the scan underline glows, signals technical precision</span><span class="tm">2.5s · ease-in-out</span></div>
+    <div class="rw"><span class="nm">cardFloat</span><span class="ds">Hero Pokémon card tilts in perspective, mimics holding a real physical card</span><span class="tm">5s · ease-in-out</span></div>
+    <div class="rw"><span class="nm">float / floatB</span><span class="ds">Badge overlays gently levitate, staggered timing prevents a mechanical feel</span><span class="tm">4–5s · ease-in-out</span></div>
+    <div class="rw"><span class="nm">sweep</span><span class="ds">Light streak passes across CTA buttons, signals interactivity, draws the eye</span><span class="tm">3s · linear</span></div>
+    <div class="rw"><span class="nm">tickerSlide</span><span class="ds">Price feed scrolls left to right, communicates live, real-time market data</span><span class="tm">32s · linear</span></div>
+    <div class="rw"><span class="nm">holoRot</span><span class="ds">Conic gradient rotates on hero card, mimics real TCG holographic foil shimmer</span><span class="tm">10s · linear</span></div>
+    <div class="rw"><span class="nm">slideUp</span><span class="ds">Hero elements stagger in on page load — opacity + translateY, 7 staggered delays</span><span class="tm">0.5s · ease · staggered</span></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:40px">Live demos — every motion, running</h3>
+  <div class="demos reveal">
+    <div class="demo d-gold"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span class="chip c-grade">↑ GRADE IT</span><span class="cap">goldPulse · 2.8s</span></div>
+    <div class="demo d-halo"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><i></i><i></i><i></i><span class="mk">S<span class="c">C</span></span><span class="cap">haloPulse · 3s</span></div>
+    <div class="demo d-check"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span>Slab<span class="c">Check</span></span><span class="cap">checkGlow · 2.5s</span></div>
+    <div class="demo d-dia"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span class="dia"></span><span class="cap">diamondPulse · 2.5s</span></div>
+    <div class="demo d-card"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><div class="mini"><i></i></div><span class="cap">cardFloat · 5s</span></div>
+    <div class="demo d-holo"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><div class="swatch"><i></i></div><span class="cap">holoRot · 10s</span></div>
+    <div class="demo d-sweep"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><button class="btn btn-gold">Grade It<span class="swp"></span></button><span class="cap">sweep · 3s</span></div>
+    <div class="demo d-float"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span class="chip c-buy">↑ BUY</span><span class="cap">float · 4s</span></div>
+    <div class="demo d-floatb"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span class="chip c-inv">A PSA 10</span><span class="cap">floatB · 5s</span></div>
+    <div class="demo d-ticker"><span class="cap">tickerSlide · 32s</span><div class="d-ticker" style="width:100%"><div class="track"><span class="pi">Charizard ex <span class="up">+4.2%</span></span><span class="pi">Moonbreon <span class="up">+8.1%</span></span><span class="pi">Umbreon VMAX <span class="dn">−2.3%</span></span><span class="pi">Pikachu 58 <span class="up">+1.7%</span></span><span class="pi">Charizard ex <span class="up">+4.2%</span></span><span class="pi">Moonbreon <span class="up">+8.1%</span></span><span class="pi">Umbreon VMAX <span class="dn">−2.3%</span></span><span class="pi">Pikachu 58 <span class="up">+1.7%</span></span></div></div></div>
+    <div class="demo d-slide run" title="click to replay"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><div class="stk"><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="gchip">↑ GRADE IT</span></div><span class="cap">slideUp · staggered</span></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 10 DECORATION =============== -->
+<section id="s10">
+  <span class="kicker reveal"><span class="dot"></span>10 · Launch Decoration</span>
+  <h2 class="disp reveal">LAUNCH <span class="gold">VOCABULARY</span></h2>
+  <p class="lede reveal">A small set of decorative elements for launch and marketing surfaces only — never inside the app, where they'd compete with data. Density diminishes from the focal point outward.</p>
+  <div class="decogrid reveal">
+    <div class="deco"><div class="vis"><div class="sunburst" id="sunburst"><div class="core">SC</div></div></div><div class="h">Sunburst rays</div><div class="d">8 rays · 100–150px · gold G1 at 6–10%. References Base Set rare backing.</div></div>
+    <div class="deco"><div class="vis"><span class="sparkle" style="top:20%;left:30%"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 0 L13.5 10.5 L24 12 L13.5 13.5 L12 24 L10.5 13.5 L0 12 L10.5 10.5 Z"/></svg></span><span class="sparkle" style="top:55%;left:62%;animation-delay:1s"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M12 0 L13.5 10.5 L24 12 L13.5 13.5 L12 24 L10.5 13.5 L0 12 L10.5 10.5 Z"/></svg></span><span class="sparkle" style="top:35%;left:48%;animation-delay:.5s"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 0 L13.5 10.5 L24 12 L13.5 13.5 L12 24 L10.5 13.5 L0 12 L10.5 10.5 Z"/></svg></span></div><div class="h">Sparkle glints</div><div class="d">4-point shape · 7px &amp; 9px · 2–3 per composition, near the focal mark.</div></div>
+    <div class="deco"><div class="vis"><div class="halo-vis"><i></i><i></i><i></i></div></div><div class="h">Halo</div><div class="d">3 concentric rings · gold G1 at 4–6%. Required on every launch hero.</div></div>
+    <div class="deco"><div class="vis"><div class="holoshine"></div></div><div class="h">Holo shine</div><div class="d">~45° diagonal stripe, clipped to the card edge. One per composition.</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:40px">Surface decoration density</h3>
+  <table class="densitytable reveal">
+    <tr><th>Surface</th><th>Track</th><th>Halo</th><th>Sunburst</th><th>Sparkles</th><th>Confetti</th><th>Cert</th><th>First Ed.</th></tr>
+    <tr><td>Play Store feature</td><td class="cold">COLD</td><td class="on">●</td><td class="off">○</td><td class="on">●</td><td class="off">○</td><td class="off">○</td><td class="off">○</td></tr>
+    <tr><td>OG image</td><td class="cold">COLD</td><td class="on">●</td><td class="off">○</td><td class="on">●</td><td class="off">○</td><td class="off">○</td><td class="off">○</td></tr>
+    <tr><td>Paid acquisition</td><td class="cold">COLD</td><td class="off">○</td><td class="off">○</td><td class="off">○</td><td class="off">○</td><td class="off">○</td><td class="off">○</td></tr>
+    <tr><td>Homepage hero</td><td class="warm">WARM</td><td class="on">●</td><td class="off">○</td><td class="on">●</td><td class="off">○</td><td class="off">○</td><td class="off">○</td></tr>
+    <tr><td>In-app screen</td><td class="warm">WARM</td><td class="off">○</td><td class="off">○</td><td class="off">○</td><td class="off">○</td><td class="off">○</td><td class="off">○</td></tr>
+    <tr><td>Launch email hero</td><td class="warm">WARM</td><td class="on">●</td><td class="off">○</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="on">●</td></tr>
+    <tr><td>Social cross-post</td><td class="warm">WARM</td><td class="on">●</td><td class="off">○</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="on">●</td></tr>
+  </table>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 11 VOICE =============== -->
+<section id="s11">
+  <span class="kicker reveal"><span class="dot"></span>11 · Voice &amp; Tone</span>
+  <h2 class="disp reveal">HOW WE <span class="gold">SPEAK</span></h2>
+  <p class="lede reveal">SlabCheck sounds like a fellow collector who also knows spreadsheets. Direct, confident, always on the collector's side. Nostalgic and warm on the surface, math-backed underneath. We never hype.</p>
+
+  <h3 class="eyebrow reveal" style="margin-top:30px">Cold vs warm</h3>
+  <table class="voicetable reveal">
+    <tr><th>Dimension</th><th>Cold · acquisition</th><th>Warm · in-product</th></tr>
+    <tr><td>Tagline</td><td class="cold">GRADE, RIP, OR HOLD.</td><td class="warm">See the money math.</td></tr>
+    <tr><td>Case</td><td class="cold">ALL CAPS for impact</td><td class="warm">Sentence case for warmth</td></tr>
+    <tr><td>Person</td><td class="cold">Third / imperative ("Grade it.")</td><td class="warm">Second ("You're +$75 better off.")</td></tr>
+    <tr><td>Pace</td><td class="cold">Punchy. Verdict, then exit.</td><td class="warm">Conversational. Verdict + reasoning.</td></tr>
+    <tr><td>Where</td><td class="cold">App Store, OG, paid ads, cold email</td><td class="warm">In-app, homepage, push, lifecycle email</td></tr>
+    <tr><td>Display font</td><td class="cold">Bebas Neue</td><td class="warm">Fredoka One</td></tr>
+  </table>
+
+  <h3 class="eyebrow reveal" style="margin-top:38px">Canonical lines — from the live site</h3>
+  <div class="canon reveal">
+    <div class="c"><div class="tag">WARM HERO</div><div class="line">Scan any Pokémon card. <span class="g">See the money math.</span></div><div class="note">One scan, one answer. For collectors, investors, and the nostalgic crowd in between.</div></div>
+    <div class="c"><div class="tag">THE POSITIONING LINE</div><div class="line">Other tools tell you a card's price. <span class="g">SlabCheck tells you what to do with it.</span></div><div class="note">The single most important sentence in the brand. Lead with it.</div></div>
+    <div class="c"><div class="tag">THE PROOF LINE</div><div class="line">The math is <span class="g">the product.</span></div><div class="note">Every recommendation comes from the same transparent formula. No hidden algorithms.</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:38px">Voice in practice</h3>
+  <div class="saypairs reveal">
+    <div class="sp"><div class="say"><span class="mk">✓ WE SAY</span>"Grade it. +$75 net EV across 4 grades. PSA 10 sits at 22%."</div><div class="not"><span class="mk">✕ NOT</span>"Based on our proprietary AI-powered probability-weighted analysis, we suggest considering grading this card."</div></div>
+    <div class="sp"><div class="say"><span class="mk">✓ WE SAY</span>"You're +$140 since last month. Three cards moved on you."</div><div class="not"><span class="mk">✕ NOT</span>"Your portfolio has experienced positive growth over the past 30-day period."</div></div>
+    <div class="sp"><div class="say"><span class="mk">✓ WE SAY</span>"Sell raw. Grading would cost you $48 on this one."</div><div class="not"><span class="mk">✕ NOT</span>"Our system has determined that grading is not the optimal financial decision."</div></div>
+    <div class="sp"><div class="say"><span class="mk">✓ WE SAY</span>"That's a hit. PSA 10 prob is 38%, top of the print run."</div><div class="not"><span class="mk">✕ NOT</span>"This card represents a high-value asset opportunity within your collection."</div></div>
+  </div>
+
+  <h3 class="eyebrow reveal" style="margin-top:38px">Words we don't use</h3>
+  <div class="banwords reveal">
+    <span>leverage</span><span>disrupt</span><span>revolutionize</span><span>synergy</span><span>empower</span><span>seamless</span><span>cutting-edge</span><span>next-gen</span><span>AI-powered</span><span>solution</span><span>enterprise-grade</span>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- =============== 12 ACCESS =============== -->
+<section id="s12">
+  <span class="kicker reveal"><span class="dot"></span>12 · Accessibility</span>
+  <h2 class="disp reveal">CONTRAST &amp; <span class="gold">ACCESS</span></h2>
+  <p class="lede reveal">All brand colors are WCAG 2.1 verified on our warm-dark backgrounds. Minimum standard is AA (4.5:1) on body text. Primary gold hits AAA.</p>
+  <table class="acctable reveal">
+    <tr><th>Color Pair</th><th>Ratio</th><th>WCAG</th><th>Use Case</th></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#FFCB05"></span> Gold on BG #080600</span></td><td class="ratio">12.4 : 1</td><td class="aaa">AAA</td><td>CTAs · headline emphasis</td></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#FFF8E8"></span> Cream T1 on BG</span></td><td class="ratio">17.2 : 1</td><td class="aaa">AAA</td><td>Primary body text</td></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#C8B888"></span> Sand T2 on BG</span></td><td class="ratio">7.4 : 1</td><td class="aaa">AAA</td><td>Captions · secondary copy</td></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#E6A800"></span> Amber on BG</span></td><td class="ratio">8.4 : 1</td><td class="aaa">AAA</td><td>Active borders · gradient mid</td></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#7A6A40"></span> Muted T3 on BG</span></td><td class="ratio">3.8 : 1</td><td class="aa">AA (large)</td><td>Labels · kickers · metadata</td></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#B37D00"></span> Bronze on BG</span></td><td class="ratio">5.2 : 1</td><td class="aa">AA</td><td>Step arrows · gradient dark</td></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#00D18C"></span> Buy / Grade on BG</span></td><td class="ratio">9.1 : 1</td><td class="aaa">AAA</td><td>Positive verdict signal</td></tr>
+    <tr><td><span class="pair"><span class="pv" style="background:#FF4D4D"></span> Sell / Avoid on BG</span></td><td class="ratio">5.0 : 1</td><td class="aa">AA</td><td>Negative verdict signal</td></tr>
+  </table>
+</section>
+
+<!-- =============== FOOTER =============== -->
+<footer>
+  <div class="halo"><i></i><i></i><i></i></div>
+  <span class="scfan bigfan"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span>
+  <div class="wm">Slab<span class="c">Check</span></div>
+  <div class="ver">BRAND GUIDELINES · v1.1 · 2026</div>
+  <div class="ct">hello@slabcheck.app</div>
+</footer>
+
+</main>
+
+<div class="copytoast" id="toast">Copied</div>
+
+<script>
+/* ---------- data builders ---------- */
+const gold=[
+ ['Cream','#FFFBC0','G0','Logo ring highlight · lightest tint','AAA 16.1:1','#080600'],
+ ['Gold ★','#FFCB05','G1','Primary brand · CTAs · headline','AAA 12.4:1','#080600'],
+ ['Amber','#E6A800','G2','Gradient mid · active borders','AAA 8.4:1','#080600'],
+ ['Bronze','#B37D00','G3','Gradient dark · step arrows','AA 5.2:1','#fff8e8'],
+ ['Dark Gold','#7A5200','G4','Deep fills · outline rings','','#fff8e8'],
+ ['Darkest','#3D2800','G5','Shadow rings · badge bg','','#fff8e8'],
+ ['BG Base','#080600','BG','Page background · warm, not cold','','#fff8e8'],
+ ['Surface','#131006','S2','Cards · panels · modals','','#fff8e8'],
+];
+const signal=[
+ ['Buy / Grade','#00D18C','','Positive action · grade signal','','#062a1f'],
+ ['Hold','#FFCB05','','Neutral · wait signal · caution','','#080600'],
+ ['Sell / Avoid','#FF4D4D','','Negative EV · sell · danger','','#2a0808'],
+ ['Investment','#A78BFA','','PSA 10 rows · investor tier','','#160a2e'],
+];
+function swatch(d){
+  const [nm,hex,tag,use,wcag,txt]=d;
+  return `<div class="sw" data-hex="${hex}">
+    <div class="chip" style="background:${hex}">${wcag?`<span class="wcag">${wcag}</span>`:''}</div>
+    <div class="meta"><div class="nm">${nm}</div><div class="hex">${hex}${tag?' · '+tag:''}</div><div class="use">${use}</div></div></div>`;
+}
+document.getElementById('goldScale').innerHTML=gold.map(swatch).join('');
+document.getElementById('signalScale').innerHTML=signal.map(swatch).join('');
+
+const energy=[['Fire','#FF4500'],['Water','#0099DD'],['Grass','#33AA22'],['Lightning','#FFD700'],['Psychic','#BB44CC'],['Fighting','#AA6522'],['Darkness','#442266'],['Metal','#7799AA'],['Dragon','#5533BB'],['Fairy','#EE5599'],['Colorless','#BBAA99'],['Stellar','#FFB400']];
+document.getElementById('energyGrid').innerHTML=energy.map(([n,h])=>`<div class="etype"><div class="orb" style="background:${h};color:${h}"></div><div class="nm">${n}</div><div class="hx">${h}</div></div>`).join('');
+
+const scale=[4,8,12,16,24,32,48,64,96];
+document.getElementById('scaleBars').innerHTML=scale.map(v=>`<div class="b" style="height:${v+12}px"><span>${v}</span></div>`).join('');
+
+const sb=document.getElementById('sunburst');
+for(let i=0;i<8;i++){const r=document.createElement('i');r.style.transform=`translate(-50%,-100%) rotate(${i*45}deg)`;sb.insertBefore(r,sb.firstChild);}
+
+/* ---------- copy hex ---------- */
+const toast=document.getElementById('toast');
+let toastT;
+function copyHex(hex){
+  navigator.clipboard?.writeText(hex).catch(()=>{});
+  toast.textContent=hex+' copied';toast.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),1400);
+}
+document.body.addEventListener('click',e=>{
+  const el=e.target.closest('[data-hex]');
+  if(el){copyHex(el.getAttribute('data-hex'));}
+});
+
+/* ---------- scroll progress ---------- */
+const scan=document.getElementById('scan');
+function onScroll(){
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  scan.style.width=(window.scrollY/h*100)+'%';
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- active nav + reveal ---------- */
+const links=[...document.querySelectorAll('.navlist a')];
+const secs=[...document.querySelectorAll('main section')];
+const navObs=new IntersectionObserver(es=>{
+  es.forEach(en=>{if(en.isIntersecting){
+    const id=en.target.id;
+    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+id));
+  }});
+},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>navObs.observe(s));
+
+const revObs=new IntersectionObserver(es=>{
+  es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revObs.unobserve(en.target);}});
+},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));
+
+/* cover reveals fire immediately, staggered (slideUp on load) */
+window.addEventListener('load',()=>{
+  document.querySelectorAll('#cover .reveal').forEach((r,i)=>{
+    r.style.animationDelay=(i*0.09)+'s';
+    setTimeout(()=>r.classList.add('in'),40);
+  });
+});
+
+/* ---------- replay buttons (restart any CSS animation) ---------- */
+function restart(node){
+  node.querySelectorAll('*').forEach(el=>{
+    const cs=getComputedStyle(el);
+    if(cs.animationName&&cs.animationName!=='none'){
+      el.style.animation='none';void el.offsetWidth;el.style.animation='';
+    }
+  });
+}
+document.querySelectorAll('.demo .replay').forEach(b=>{
+  b.addEventListener('click',e=>{e.stopPropagation();
+    const demo=b.closest('.demo');
+    if(demo.classList.contains('d-slide')){demo.classList.remove('run');void demo.offsetWidth;demo.classList.add('run');}
+    else restart(demo);
+  });
+});
+/* slideUp demo: click anywhere to replay */
+const slideDemo=document.querySelector('.d-slide');
+slideDemo.addEventListener('click',()=>{slideDemo.classList.remove('run');void slideDemo.offsetWidth;slideDemo.classList.add('run');});
+
+/* ---------- mobile nav ---------- */
+const side=document.getElementById('side'),mb=document.getElementById('menubtn');
+mb.addEventListener('click',()=>side.classList.toggle('open'));
+document.querySelectorAll('.navlist a').forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));
+
+/* ---------- reduce motion toggle ---------- */
+const rm=document.getElementById('rmToggle');
+rm.addEventListener('click',()=>{rm.classList.toggle('on');document.body.classList.toggle('reduce');});
+</script>
+<!-- ===== pixel-perfect asset swap (auto-wired) ===== -->
+<link rel="icon" type="image/png" href="assets/logo/icon-1024.png">
+<script>
+(function(){
+  // Swap CSS logo mark -> real SVG, only after it loads (never breaks if missing)
+  var markSrc='assets/logo/sc-mark.svg';
+  var probe=new Image();
+  probe.onload=function(){
+    document.querySelectorAll('.scfan').forEach(function(el){
+      el.innerHTML='<img src="'+markSrc+'" alt="SlabCheck mark">';
+      el.classList.add('img-swapped');
+    });
+  };
+  probe.src=markSrc;
+  // Swap each energy orb -> its real icon, matched by the on-screen type name
+  document.querySelectorAll('.etype').forEach(function(el){
+    var nm=el.querySelector('.nm'); if(!nm) return;
+    var name=nm.textContent.trim().toLowerCase();
+    var src='assets/energy/'+name+'.svg';
+    var t=new Image();
+    t.onload=function(){
+      var orb=el.querySelector('.orb');
+      if(orb){orb.style.background='none';orb.innerHTML='<img src="'+src+'" alt="'+name+'">';}
+    };
+    t.src=src;
+  });
+})();
+</script>
+</body>
+</html>

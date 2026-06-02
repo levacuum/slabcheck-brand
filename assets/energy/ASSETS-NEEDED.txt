@@ -1,0 +1,8 @@
+Put the 12 energy-type SVGs here with these EXACT names (lowercase, case-sensitive):
+
+  fire.svg     water.svg     grass.svg     lightning.svg
+  psychic.svg  fighting.svg  darkness.svg  metal.svg
+  dragon.svg   fairy.svg     colorless.svg stellar.svg
+
+The filename must match the type name shown on the site or it won't swap in.
+Delete this .txt once the icons are added.
