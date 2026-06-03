@@ -453,6 +453,11 @@ body.reduce .reveal{opacity:1!important;transform:none!important}
 .scfan img{width:100%;height:100%;object-fit:contain;display:block}
 .scfan.img-swapped .cd{display:none}
 .etype .orb img{width:100%;height:100%;object-fit:contain;display:block}
+.art-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8px}
+.herocard .holo{z-index:3;pointer-events:none}
+.surf img.surf-logo{max-width:82%;max-height:64px;width:auto;height:auto;display:block}
+.s-white{background:#FFFFFF}
+.s-gold .lab,.s-white .lab{color:#3D2800}
 </style>
 </head>
 <body>
@@ -512,7 +517,7 @@ body.reduce .reveal{opacity:1!important;transform:none!important}
         <div class="holo"></div>
         <div class="namebar"><div class="nm">Charizard ex</div><div class="st">Pokémon 151 · #006 · Near Mint</div></div>
         <div class="scanl"></div>
-        <div class="art"><span class="scfan"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span></div>
+        <div class="art"><img class="art-img" src="assets/logo/slabcheck-hero.svg" alt="SlabCheck card"></div>
         <div class="botbar">
           <div><div class="ev">$48.50</div><div class="evl">NET EV · GRADE IT</div></div>
           <div class="sig">↑ GRADE IT</div>
@@ -567,19 +572,20 @@ body.reduce .reveal{opacity:1!important;transform:none!important}
 
   <h3 class="eyebrow reveal" style="margin-top:40px">Surface variants</h3>
   <div class="swatch-row reveal">
-    <div class="surf s-primary"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">PRIMARY · BG #080600</span></div>
-    <div class="surf s-cold"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">COLD · PURE BLACK</span></div>
-    <div class="surf s-gold"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">✓ ON GOLD SURFACE</span></div>
-    <div class="surf s-warm"><span class="mw">Slab<span class="c">Check</span></span><span class="lab">DEEP WARM · #1C1804</span></div>
+    <div class="surf s-primary"><img class="surf-logo" src="assets/logo/logo-horizontal.svg" alt="SlabCheck"><span class="lab">PRIMARY · BG #080600</span></div>
+    <div class="surf s-gold"><img class="surf-logo" src="assets/logo/logo-horizontal-bw-white.svg" alt="SlabCheck"><span class="lab">MONO · ON GOLD</span></div>
+    <div class="surf s-white"><img class="surf-logo" src="assets/logo/logo-horizontal-amber-white.svg" alt="SlabCheck"><span class="lab">AMBER · ON WHITE</span></div>
+    <div class="surf s-white"><img class="surf-logo" src="assets/logo/logo-horizontal-bw-white.svg" alt="SlabCheck"><span class="lab">MONO · ON WHITE</span></div>
   </div>
 
   <h3 class="eyebrow reveal" style="margin-top:40px">Icon-only mark — works from 16px up</h3>
   <div class="sizes reveal">
-    <div class="it"><span class="scfan" style="transform:scale(.45)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">16PX · favicon</div></div>
-    <div class="it"><span class="scfan" style="transform:scale(.62)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">28PX · standard</div></div>
-    <div class="it"><span class="scfan" style="transform:scale(.85)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">40PX · icon</div></div>
-    <div class="it"><span class="scfan" style="transform:scale(1.1)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">56PX · icon</div></div>
-    <div class="it"><span class="scfan" style="transform:scale(1.5)"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span><div class="cap">80PX · app icon</div></div>
+    <div class="it"><img src="assets/logo/sc-mark.svg" style="width:16px;height:auto" alt="SC"><div class="cap">16PX · FAVICON</div></div>
+    <div class="it"><img src="assets/logo/sc-mark.svg" style="width:20px;height:auto" alt="SC"><div class="cap">20PX · ICON MIN</div></div>
+    <div class="it"><img src="assets/logo/sc-mark.svg" style="width:28px;height:auto" alt="SC"><div class="cap">28PX · STANDARD</div></div>
+    <div class="it"><img src="assets/logo/sc-mark.svg" style="width:40px;height:auto" alt="SC"><div class="cap">40PX · ICON</div></div>
+    <div class="it"><img src="assets/logo/sc-mark.svg" style="width:56px;height:auto" alt="SC"><div class="cap">56PX · ICON</div></div>
+    <div class="it"><img src="assets/logo/sc-mark.svg" style="width:80px;height:auto" alt="SC"><div class="cap">80PX · APP ICON</div></div>
   </div>
 
   <h3 class="eyebrow reveal" style="margin-top:44px">Rules</h3>
@@ -885,8 +891,7 @@ body.reduce .reveal{opacity:1!important;transform:none!important}
 <!-- =============== FOOTER =============== -->
 <footer>
   <div class="halo"><i></i><i></i><i></i></div>
-  <span class="scfan bigfan"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span>
-  <div class="wm">Slab<span class="c">Check</span></div>
+  <img class="footer-logo" src="assets/logo/logo-horizontal.svg" alt="SlabCheck">
   <div class="ver">BRAND GUIDELINES · v1.1 · 2026</div>
   <div class="ct">hello@slabcheck.app</div>
 </footer>
