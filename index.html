@@ -458,6 +458,10 @@ body.reduce .reveal{opacity:1!important;transform:none!important}
 .surf img.surf-logo{max-width:82%;max-height:64px;width:auto;height:auto;display:block}
 .s-white{background:#FFFFFF}
 .s-gold .lab,.s-white .lab{color:#3D2800}
+.brand-mini-logo{width:100%;max-width:200px;height:auto;display:block}
+.d-halo .demo-mark{width:48px;height:auto;position:relative;z-index:2}
+.d-check .demo-logo-glow{width:80%;max-width:200px;height:auto;animation:logoGlow 2.5s ease-in-out infinite}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,203,5,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,203,5,.9))}}
 </style>
 </head>
 <body>
@@ -471,8 +475,7 @@ body.reduce .reveal{opacity:1!important;transform:none!important}
 <!-- =============== SIDEBAR =============== -->
 <nav class="side" id="side">
   <div class="brand-mini">
-    <span class="scfan fan" style="transform:scale(.55);margin:-8px -6px"><span class="cd b2"></span><span class="cd b1"></span><span class="cd fr"><b><span class="s">S</span><span class="c">C</span></b></span></span>
-    <span class="wm">Slab<span class="c">Check</span></span>
+    <img class="brand-mini-logo" src="assets/logo/logo-horizontal.svg" alt="SlabCheck">
   </div>
   <div class="navlist" id="navlist">
     <a href="#cover"><span class="num">00</span>Cover</a>
@@ -791,8 +794,8 @@ body.reduce .reveal{opacity:1!important;transform:none!important}
   <h3 class="eyebrow reveal" style="margin-top:40px">Live demos — every motion, running</h3>
   <div class="demos reveal">
     <div class="demo d-gold"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span class="chip c-grade">↑ GRADE IT</span><span class="cap">goldPulse · 2.8s</span></div>
-    <div class="demo d-halo"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><i></i><i></i><i></i><span class="mk">S<span class="c">C</span></span><span class="cap">haloPulse · 3s</span></div>
-    <div class="demo d-check"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span>Slab<span class="c">Check</span></span><span class="cap">checkGlow · 2.5s</span></div>
+    <div class="demo d-halo"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><i></i><i></i><i></i><img class="demo-mark" src="assets/logo/sc-mark.svg" alt="SC"><span class="cap">haloPulse · 3s</span></div>
+    <div class="demo d-check"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><<img class="demo-logo-glow" src="assets/logo/logo-horizontal.svg" alt="SlabCheck"><span class="cap">checkGlow · 2.5s</span></div>
     <div class="demo d-dia"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><span class="dia"></span><span class="cap">diamondPulse · 2.5s</span></div>
     <div class="demo d-card"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><div class="mini"><i></i></div><span class="cap">cardFloat · 5s</span></div>
     <div class="demo d-holo"><button class="replay" title="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button><div class="swatch"><i></i></div><span class="cap">holoRot · 10s</span></div>
